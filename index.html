@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional electrical engineering calculator for cable sizing, voltage drop, circuit breaker sizing, and more. Supports NEC and AS/NZS standards.">
+    <meta name="keywords" content="electrical calculator, cable sizing, voltage drop, NEC, AS/NZS, circuit breaker, conduit fill, transformer sizing">
+    <meta name="author" content="Haris Sohail">
+    <title>Electrical Load Calculator | Professional Engineering Tools</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+                <span>ElecCalc Pro</span>
+            </div>
+            <nav class="nav">
+                <a href="#calculators" class="nav-link">Calculators</a>
+                <a href="#standards" class="nav-link">Standards</a>
+                <a href="https://github.com/harrissohail6/Electrical-Load-Calculator" class="nav-link github-link" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                    GitHub
+                </a>
+            </nav>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Electrical Engineering Calculator</h1>
+            <p class="hero-subtitle">Professional-grade calculations for cable sizing, voltage drop, circuit protection, and more. Supports NEC & AS/NZS standards.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">7</span>
+                    <span class="stat-label">Calculators</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">2</span>
+                    <span class="stat-label">Standards</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Free</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content" id="calculators">
+        <div class="container">
+            <!-- Calculator Navigation -->
+            <div class="calc-nav">
+                <button class="calc-nav-btn active" data-calc="cable-sizing">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2v20M2 12h20"/>
+                    </svg>
+                    Cable Sizing
+                </button>
+                <button class="calc-nav-btn" data-calc="voltage-drop">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                    Voltage Drop
+                </button>
+                <button class="calc-nav-btn" data-calc="breaker-sizing">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <path d="M9 3v18M15 3v18"/>
+                    </svg>
+                    Breaker Sizing
+                </button>
+                <button class="calc-nav-btn" data-calc="conduit-fill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <circle cx="12" cy="12" r="4"/>
+                    </svg>
+                    Conduit Fill
+                </button>
+                <button class="calc-nav-btn" data-calc="transformer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="8" cy="12" r="4"/>
+                        <circle cx="16" cy="12" r="4"/>
+                    </svg>
+                    Transformer
+                </button>
+                <button class="calc-nav-btn" data-calc="motor">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                    Motor FLA
+                </button>
+                <button class="calc-nav-btn" data-calc="unit-converter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 1l4 4-4 4"/>
+                        <path d="M3 11h18"/>
+                        <path d="M7 23l-4-4 4-4"/>
+                        <path d="M21 13H3"/>
+                    </svg>
+                    Conversions
+                </button>
+            </div>
+
+            <!-- Calculator Panels -->
+            <div class="calculator-container">
+
+                <!-- Cable Sizing Calculator -->
+                <div class="calculator-panel active" id="cable-sizing">
+                    <div class="calc-header">
+                        <h2>Cable Sizing Calculator</h2>
+                        <p>Calculate the appropriate cable size based on load current and installation conditions</p>
+                    </div>
+
+                    <div class="calc-body">
+                        <div class="input-group">
+                            <label for="cs-standard">Standard</label>
+                            <select id="cs-standard">
+                                <option value="nec">NEC (North America)</option>
+                                <option value="as">AS/NZS 3008 (Australia/NZ)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="cs-current">Load Current (A)</label>
+                                <input type="number" id="cs-current" placeholder="e.g., 50" min="0" step="0.1">
+                            </div>
+                            <div class="input-group">
+                                <label for="cs-voltage">Voltage (V)</label>
+                                <select id="cs-voltage">
+                                    <option value="120">120V</option>
+                                    <option value="208">208V</option>
+                                    <option value="240">240V</option>
+                                    <option value="277">277V</option>
+                                    <option value="480" selected>480V</option>
+                                    <option value="600">600V</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="cs-phases">Phases</label>
+                                <select id="cs-phases">
+                                    <option value="1">Single Phase</option>
+                                    <option value="3" selected>Three Phase</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="cs-conductor">Conductor Material</label>
+                                <select id="cs-conductor">
+                                    <option value="copper" selected>Copper</option>
+                                    <option value="aluminum">Aluminum</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="cs-insulation">Insulation Type</label>
+                                <select id="cs-insulation">
+                                    <option value="thhn" selected>THHN/THWN (75°C)</option>
+                                    <option value="thw">THW (75°C)</option>
+                                    <option value="xhhw">XHHW (90°C)</option>
+                                    <option value="thwn2">THWN-2 (90°C)</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="cs-ambient">Ambient Temp (°C)</label>
+                                <input type="number" id="cs-ambient" value="30" min="-40" max="80">
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="cs-conductors">Conductors in Raceway</label>
+                                <select id="cs-conductors">
+                                    <option value="3" selected>1-3 conductors</option>
+                                    <option value="6">4-6 conductors</option>
+                                    <option value="9">7-9 conductors</option>
+                                    <option value="20">10-20 conductors</option>
+                                    <option value="30">21-30 conductors</option>
+                                    <option value="40">31-40 conductors</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="cs-continuous">Load Type</label>
+                                <select id="cs-continuous">
+                                    <option value="continuous" selected>Continuous (125%)</option>
+                                    <option value="non-continuous">Non-Continuous</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button class="calc-btn" onclick="calculateCableSize()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                            Calculate Cable Size
+                        </button>
+                    </div>
+
+                    <div class="calc-results" id="cs-results">
+                        <h3>Results</h3>
+                        <div class="results-grid">
+                            <div class="result-item">
+                                <span class="result-label">Required Ampacity</span>
+                                <span class="result-value" id="cs-req-ampacity">--</span>
+                            </div>
+                            <div class="result-item highlight">
+                                <span class="result-label">Recommended Cable Size</span>
+                                <span class="result-value" id="cs-cable-size">--</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Cable Ampacity</span>
+                                <span class="result-value" id="cs-ampacity">--</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Derating Factor</span>
+                                <span class="result-value" id="cs-derating">--</span>
+                            </div>
+                        </div>
+                        <div class="result-notes" id="cs-notes"></div>
+                    </div>
+                </div>
+
+                <!-- Voltage Drop Calculator -->
+                <div class="calculator-panel" id="voltage-drop">
+                    <div class="calc-header">
+                        <h2>Voltage Drop Calculator</h2>
+                        <p>Calculate voltage drop for a circuit based on wire size, length, and load</p>
+                    </div>
+
+                    <div class="calc-body">
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="vd-current">Load Current (A)</label>
+                                <input type="number" id="vd-current" placeholder="e.g., 30" min="0" step="0.1">
+                            </div>
+                            <div class="input-group">
+                                <label for="vd-voltage">System Voltage (V)</label>
+                                <input type="number" id="vd-voltage" value="480" min="0">
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="vd-length">One-Way Length</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="vd-length" placeholder="e.g., 200" min="0">
+                                    <select id="vd-length-unit">
+                                        <option value="ft" selected>feet</option>
+                                        <option value="m">meters</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="vd-phases">Phases</label>
+                                <select id="vd-phases">
+                                    <option value="1">Single Phase</option>
+                                    <option value="3" selected>Three Phase</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="vd-wire-size">Wire Size (AWG/kcmil)</label>
+                                <select id="vd-wire-size">
+                                    <option value="14">#14 AWG</option>
+                                    <option value="12">#12 AWG</option>
+                                    <option value="10">#10 AWG</option>
+                                    <option value="8">#8 AWG</option>
+                                    <option value="6">#6 AWG</option>
+                                    <option value="4">#4 AWG</option>
+                                    <option value="3">#3 AWG</option>
+                                    <option value="2">#2 AWG</option>
+                                    <option value="1">#1 AWG</option>
+                                    <option value="1/0">#1/0 AWG</option>
+                                    <option value="2/0" selected>#2/0 AWG</option>
+                                    <option value="3/0">#3/0 AWG</option>
+                                    <option value="4/0">#4/0 AWG</option>
+                                    <option value="250">250 kcmil</option>
+                                    <option value="300">300 kcmil</option>
+                                    <option value="350">350 kcmil</option>
+                                    <option value="400">400 kcmil</option>
+                                    <option value="500">500 kcmil</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="vd-conductor">Conductor</label>
+                                <select id="vd-conductor">
+                                    <option value="copper" selected>Copper</option>
+                                    <option value="aluminum">Aluminum</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="vd-pf">Power Factor</label>
+                                <input type="number" id="vd-pf" value="0.85" min="0" max="1" step="0.01">
+                            </div>
+                            <div class="input-group">
+                                <label for="vd-conduit">Conduit Type</label>
+                                <select id="vd-conduit">
+                                    <option value="steel">Steel</option>
+                                    <option value="pvc" selected>PVC/Non-metallic</option>
+                                    <option value="aluminum">Aluminum</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button class="calc-btn" onclick="calculateVoltageDrop()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                            Calculate Voltage Drop
+                        </button>
+                    </div>
+
+                    <div class="calc-results" id="vd-results">
+                        <h3>Results</h3>
+                        <div class="results-grid">
+                            <div class="result-item highlight">
+                                <span class="result-label">Voltage Drop</span>
+                                <span class="result-value" id="vd-drop">--</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Voltage Drop %</span>
+                                <span class="result-value" id="vd-percent">--</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Voltage at Load</span>
+                                <span class="result-value" id="vd-load-voltage">--</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Status</span>
+                                <span class="result-value" id="vd-status">--</span>
+                            </div>
+                        </div>
+                        <div class="result-notes" id="vd-notes"></div>
+                    </div>
+                </div>
+
+                <!-- Circuit Breaker Sizing Calculator -->
+                <div class="calculator-panel" id="breaker-sizing">
+                    <div class="calc-header">
+                        <h2>Circuit Breaker Sizing Calculator</h2>
+                        <p>Determine the appropriate circuit breaker size based on load and wire size</p>
+                    </div>
+
+                    <div class="calc-body">
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="cb-load-type">Load Type</label>
+                                <select id="cb-load-type">
+                                    <option value="general">General Purpose</option>
+                                    <option value="motor">Motor</option>
+                                    <option value="hvac">HVAC Equipment</option>
+                                    <option value="lighting">Lighting</option>
+                                    <option value="receptacle">Receptacles</option>
+                                    <option value="welder">Welder</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="cb-load-current">Load Current (A)</label>
+                                <input type="number" id="cb-load-current" placeholder="e.g., 40" min="0" step="0.1">
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="cb-voltage">Voltage (V)</label>
+                                <select id="cb-voltage">
+                                    <option value="120">120V</option>
+                                    <option value="208">208V</option>
+                                    <option value="240">240V</option>
+                                    <option value="480" selected>480V</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="cb-phases">Phases</label>
+                                <select id="cb-phases">
+                                    <option value="1">Single Phase</option>
+                                    <option value="3" selected>Three Phase</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="cb-wire-size">Wire Size</label>
+                                <select id="cb-wire-size">
+                                    <option value="14">#14 AWG (15A max)</option>
+                                    <option value="12">#12 AWG (20A max)</option>
+                                    <option value="10">#10 AWG (30A max)</option>
+                                    <option value="8">#8 AWG (40A max)</option>
+                                    <option value="6">#6 AWG (55A max)</option>
+                                    <option value="4">#4 AWG (70A max)</option>
+                                    <option value="3">#3 AWG (85A max)</option>
+                                    <option value="2">#2 AWG (95A max)</option>
+                                    <option value="1">#1 AWG (110A max)</option>
+                                    <option value="1/0">#1/0 AWG (125A max)</option>
+                                    <option value="2/0">#2/0 AWG (145A max)</option>
+                                    <option value="3/0">#3/0 AWG (165A max)</option>
+                                    <option value="4/0">#4/0 AWG (195A max)</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="cb-continuous">Continuous Load?</label>
+                                <select id="cb-continuous">
+                                    <option value="yes" selected>Yes (3+ hours)</option>
+                                    <option value="no">No</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button class="calc-btn" onclick="calculateBreakerSize()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                            Calculate Breaker Size
+                        </button>
+                    </div>
+
+                    <div class="calc-results" id="cb-results">
+                        <h3>Results</h3>
+                        <div class="results-grid">
+                            <div class="result-item">
+                                <span class="result-label">Adjusted Load</span>
+                                <span class="result-value" id="cb-adjusted-load">--</span>
+                            </div>
+                            <div class="result-item highlight">
+                                <span class="result-label">Breaker Size</span>
+                                <span class="result-value" id="cb-breaker-size">--</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Wire Ampacity</span>
+                                <span class="result-value" id="cb-wire-ampacity">--</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Breaker Type</span>
+                                <span class="result-value" id="cb-breaker-type">--</span>
+                            </div>
+                        </div>
+                        <div class="result-notes" id="cb-notes"></div>
+                    </div>
+                </div>
+
+                <!-- Conduit Fill Calculator -->
+                <div class="calculator-panel" id="conduit-fill">
+                    <div class="calc-header">
+                        <h2>Conduit Fill Calculator</h2>
+                        <p>Calculate conduit fill percentage and determine minimum conduit size</p>
+                    </div>
+
+                    <div class="calc-body">
+                        <div class="input-group">
+                            <label for="cf-conduit-type">Conduit Type</label>
+                            <select id="cf-conduit-type">
+                                <option value="emt" selected>EMT (Electrical Metallic Tubing)</option>
+                                <option value="imc">IMC (Intermediate Metal Conduit)</option>
+                                <option value="rmc">RMC (Rigid Metal Conduit)</option>
+                                <option value="pvc40">PVC Schedule 40</option>
+                                <option value="pvc80">PVC Schedule 80</option>
+                                <option value="ent">ENT (Electrical Nonmetallic Tubing)</option>
+                            </select>
+                        </div>
+
+                        <div class="wire-entries" id="cf-wire-entries">
+                            <div class="wire-entry">
+                                <div class="input-group">
+                                    <label>Wire Type</label>
+                                    <select class="wire-type">
+                                        <option value="thhn" selected>THHN/THWN</option>
+                                        <option value="thw">THW</option>
+                                        <option value="xhhw">XHHW</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label>Wire Size</label>
+                                    <select class="wire-size">
+                                        <option value="14">#14</option>
+                                        <option value="12" selected>#12</option>
+                                        <option value="10">#10</option>
+                                        <option value="8">#8</option>
+                                        <option value="6">#6</option>
+                                        <option value="4">#4</option>
+                                        <option value="3">#3</option>
+                                        <option value="2">#2</option>
+                                        <option value="1">#1</option>
+                                        <option value="1/0">#1/0</option>
+                                        <option value="2/0">#2/0</option>
+                                        <option value="3/0">#3/0</option>
+                                        <option value="4/0">#4/0</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label>Quantity</label>
+                                    <input type="number" class="wire-qty" value="3" min="1">
+                                </div>
+                                <button class="remove-wire-btn" onclick="removeWireEntry(this)" title="Remove">×</button>
+                            </div>
+                        </div>
+
+                        <button class="add-wire-btn" onclick="addWireEntry()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 8v8M8 12h8"/>
+                            </svg>
+                            Add Another Wire
+                        </button>
+
+                        <button class="calc-btn" onclick="calculateConduitFill()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                            Calculate Conduit Size
+                        </button>
+                    </div>
+
+                    <div class="calc-results" id="cf-results">
+                        <h3>Results</h3>
+                        <div class="results-grid">
+                            <div class="result-item">
+                                <span class="result-label">Total Wire Area</span>
+                                <span class="result-value" id="cf-wire-area">--</span>
+                            </div>
+                            <div class="result-item highlight">
+                                <span class="result-label">Minimum Conduit</span>
+                                <span class="result-value" id="cf-conduit-size">--</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Fill Percentage</span>
+                                <span class="result-value" id="cf-fill-percent">--</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Max Allowed Fill</span>
+                                <span class="result-value" id="cf-max-fill">--</span>
+                            </div>
+                        </div>
+                        <div class="result-notes" id="cf-notes"></div>
+                    </div>
+                </div>
+
+                <!-- Transformer Sizing Calculator -->
+                <div class="calculator-panel" id="transformer">
+                    <div class="calc-header">
+                        <h2>Transformer Sizing Calculator</h2>
+                        <p>Calculate transformer kVA rating based on connected load</p>
+                    </div>
+
+                    <div class="calc-body">
+                        <div class="input-group">
+                            <label for="tf-calc-method">Calculation Method</label>
+                            <select id="tf-calc-method" onchange="toggleTransformerInputs()">
+                                <option value="kva">Known kVA Load</option>
+                                <option value="current">From Current</option>
+                                <option value="kw">From kW Load</option>
+                            </select>
+                        </div>
+
+                        <div id="tf-kva-inputs">
+                            <div class="input-group">
+                                <label for="tf-load-kva">Connected Load (kVA)</label>
+                                <input type="number" id="tf-load-kva" placeholder="e.g., 75" min="0" step="0.1">
+                            </div>
+                        </div>
+
+                        <div id="tf-current-inputs" style="display: none;">
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="tf-current">Full Load Current (A)</label>
+                                    <input type="number" id="tf-current" placeholder="e.g., 100" min="0" step="0.1">
+                                </div>
+                                <div class="input-group">
+                                    <label for="tf-voltage-current">Voltage (V)</label>
+                                    <input type="number" id="tf-voltage-current" value="480" min="0">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="tf-phases-current">Phases</label>
+                                <select id="tf-phases-current">
+                                    <option value="1">Single Phase</option>
+                                    <option value="3" selected>Three Phase</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="tf-kw-inputs" style="display: none;">
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="tf-load-kw">Load (kW)</label>
+                                    <input type="number" id="tf-load-kw" placeholder="e.g., 60" min="0" step="0.1">
+                                </div>
+                                <div class="input-group">
+                                    <label for="tf-pf">Power Factor</label>
+                                    <input type="number" id="tf-pf" value="0.85" min="0" max="1" step="0.01">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="tf-demand">Demand Factor (%)</label>
+                                <input type="number" id="tf-demand" value="100" min="0" max="100">
+                            </div>
+                            <div class="input-group">
+                                <label for="tf-growth">Future Growth (%)</label>
+                                <input type="number" id="tf-growth" value="25" min="0" max="100">
+                            </div>
+                        </div>
+
+                        <button class="calc-btn" onclick="calculateTransformer()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                            Calculate Transformer Size
+                        </button>
+                    </div>
+
+                    <div class="calc-results" id="tf-results">
+                        <h3>Results</h3>
+                        <div class="results-grid">
+                            <div class="result-item">
+                                <span class="result-label">Calculated Load</span>
+                                <span class="result-value" id="tf-calc-load">--</span>
+                            </div>
+                            <div class="result-item highlight">
+                                <span class="result-label">Recommended Size</span>
+                                <span class="result-value" id="tf-recommended">--</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Loading %</span>
+                                <span class="result-value" id="tf-loading">--</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Spare Capacity</span>
+                                <span class="result-value" id="tf-spare">--</span>
+                            </div>
+                        </div>
+                        <div class="result-notes" id="tf-notes"></div>
+                    </div>
+                </div>
+
+                <!-- Motor FLA Calculator -->
+                <div class="calculator-panel" id="motor">
+                    <div class="calc-header">
+                        <h2>Motor Full Load Amps Calculator</h2>
+                        <p>Calculate motor FLA, starting current, and protection requirements</p>
+                    </div>
+
+                    <div class="calc-body">
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="mt-hp">Motor Horsepower (HP)</label>
+                                <input type="number" id="mt-hp" placeholder="e.g., 10" min="0" step="0.1">
+                            </div>
+                            <div class="input-group">
+                                <label for="mt-voltage">Voltage (V)</label>
+                                <select id="mt-voltage">
+                                    <option value="115">115V</option>
+                                    <option value="200">200V</option>
+                                    <option value="208">208V</option>
+                                    <option value="230">230V</option>
+                                    <option value="460" selected>460V</option>
+                                    <option value="575">575V</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="mt-phases">Phases</label>
+                                <select id="mt-phases">
+                                    <option value="1">Single Phase</option>
+                                    <option value="3" selected>Three Phase</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="mt-efficiency">Efficiency (%)</label>
+                                <input type="number" id="mt-efficiency" value="90" min="50" max="100" step="0.1">
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="mt-pf">Power Factor</label>
+                                <input type="number" id="mt-pf" value="0.85" min="0" max="1" step="0.01">
+                            </div>
+                            <div class="input-group">
+                                <label for="mt-start-method">Starting Method</label>
+                                <select id="mt-start-method">
+                                    <option value="dol" selected>DOL (Direct On Line)</option>
+                                    <option value="star-delta">Star-Delta</option>
+                                    <option value="soft-start">Soft Starter</option>
+                                    <option value="vfd">VFD</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button class="calc-btn" onclick="calculateMotorFLA()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                            Calculate Motor FLA
+                        </button>
+                    </div>
+
+                    <div class="calc-results" id="mt-results">
+                        <h3>Results</h3>
+                        <div class="results-grid">
+                            <div class="result-item highlight">
+                                <span class="result-label">Full Load Amps</span>
+                                <span class="result-value" id="mt-fla">--</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Starting Current</span>
+                                <span class="result-value" id="mt-start-current">--</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Min. Wire Size</span>
+                                <span class="result-value" id="mt-wire-size">--</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Max. Breaker</span>
+                                <span class="result-value" id="mt-breaker">--</span>
+                            </div>
+                        </div>
+                        <div class="result-notes" id="mt-notes"></div>
+                    </div>
+                </div>
+
+                <!-- Unit Converter -->
+                <div class="calculator-panel" id="unit-converter">
+                    <div class="calc-header">
+                        <h2>Electrical Unit Converter</h2>
+                        <p>Convert between common electrical units</p>
+                    </div>
+
+                    <div class="calc-body">
+                        <div class="converter-tabs">
+                            <button class="converter-tab active" data-convert="power">Power</button>
+                            <button class="converter-tab" data-convert="length">Length</button>
+                            <button class="converter-tab" data-convert="area">Area</button>
+                            <button class="converter-tab" data-convert="temperature">Temperature</button>
+                        </div>
+
+                        <!-- Power Conversion -->
+                        <div class="converter-panel active" id="convert-power">
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="conv-power-value">Value</label>
+                                    <input type="number" id="conv-power-value" placeholder="Enter value" oninput="convertPower()">
+                                </div>
+                                <div class="input-group">
+                                    <label for="conv-power-from">From</label>
+                                    <select id="conv-power-from" onchange="convertPower()">
+                                        <option value="w">Watts (W)</option>
+                                        <option value="kw" selected>Kilowatts (kW)</option>
+                                        <option value="hp">Horsepower (HP)</option>
+                                        <option value="va">Volt-Amps (VA)</option>
+                                        <option value="kva">kVA</option>
+                                        <option value="btu">BTU/hr</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="conversion-results" id="power-results">
+                                <div class="conv-result"><span>Watts:</span><span id="conv-w">--</span></div>
+                                <div class="conv-result"><span>Kilowatts:</span><span id="conv-kw">--</span></div>
+                                <div class="conv-result"><span>Horsepower:</span><span id="conv-hp">--</span></div>
+                                <div class="conv-result"><span>VA:</span><span id="conv-va">--</span></div>
+                                <div class="conv-result"><span>kVA:</span><span id="conv-kva">--</span></div>
+                                <div class="conv-result"><span>BTU/hr:</span><span id="conv-btu">--</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Length Conversion -->
+                        <div class="converter-panel" id="convert-length">
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="conv-length-value">Value</label>
+                                    <input type="number" id="conv-length-value" placeholder="Enter value" oninput="convertLength()">
+                                </div>
+                                <div class="input-group">
+                                    <label for="conv-length-from">From</label>
+                                    <select id="conv-length-from" onchange="convertLength()">
+                                        <option value="m" selected>Meters (m)</option>
+                                        <option value="ft">Feet (ft)</option>
+                                        <option value="in">Inches (in)</option>
+                                        <option value="cm">Centimeters (cm)</option>
+                                        <option value="mm">Millimeters (mm)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="conversion-results" id="length-results">
+                                <div class="conv-result"><span>Meters:</span><span id="conv-m">--</span></div>
+                                <div class="conv-result"><span>Feet:</span><span id="conv-ft">--</span></div>
+                                <div class="conv-result"><span>Inches:</span><span id="conv-in">--</span></div>
+                                <div class="conv-result"><span>Centimeters:</span><span id="conv-cm">--</span></div>
+                                <div class="conv-result"><span>Millimeters:</span><span id="conv-mm">--</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Area Conversion -->
+                        <div class="converter-panel" id="convert-area">
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="conv-area-value">Value</label>
+                                    <input type="number" id="conv-area-value" placeholder="Enter value" oninput="convertArea()">
+                                </div>
+                                <div class="input-group">
+                                    <label for="conv-area-from">From</label>
+                                    <select id="conv-area-from" onchange="convertArea()">
+                                        <option value="sqmm" selected>mm² (Wire)</option>
+                                        <option value="cmil">Circular Mils</option>
+                                        <option value="sqin">Square Inches</option>
+                                        <option value="awg">AWG (approx)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="conversion-results" id="area-results">
+                                <div class="conv-result"><span>mm²:</span><span id="conv-sqmm">--</span></div>
+                                <div class="conv-result"><span>Circular Mils:</span><span id="conv-cmil">--</span></div>
+                                <div class="conv-result"><span>Square Inches:</span><span id="conv-sqin">--</span></div>
+                                <div class="conv-result"><span>AWG (approx):</span><span id="conv-awg">--</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Temperature Conversion -->
+                        <div class="converter-panel" id="convert-temperature">
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="conv-temp-value">Value</label>
+                                    <input type="number" id="conv-temp-value" placeholder="Enter value" oninput="convertTemperature()">
+                                </div>
+                                <div class="input-group">
+                                    <label for="conv-temp-from">From</label>
+                                    <select id="conv-temp-from" onchange="convertTemperature()">
+                                        <option value="c" selected>Celsius (°C)</option>
+                                        <option value="f">Fahrenheit (°F)</option>
+                                        <option value="k">Kelvin (K)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="conversion-results" id="temp-results">
+                                <div class="conv-result"><span>Celsius:</span><span id="conv-c">--</span></div>
+                                <div class="conv-result"><span>Fahrenheit:</span><span id="conv-f">--</span></div>
+                                <div class="conv-result"><span>Kelvin:</span><span id="conv-k">--</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Standards Reference Section -->
+    <section class="standards-section" id="standards">
+        <div class="container">
+            <h2>Standards Reference</h2>
+            <div class="standards-grid">
+                <div class="standard-card">
+                    <h3>NEC (NFPA 70)</h3>
+                    <p>National Electrical Code - North American standard for safe electrical installations</p>
+                    <ul>
+                        <li>Table 310.16 - Conductor Ampacities</li>
+                        <li>Table 310.15(B)(1) - Temperature Correction</li>
+                        <li>Table 310.15(C)(1) - Adjustment Factors</li>
+                        <li>Chapter 9 - Conduit Fill Tables</li>
+                    </ul>
+                </div>
+                <div class="standard-card">
+                    <h3>AS/NZS 3008</h3>
+                    <p>Australian/New Zealand Standard for electrical installations</p>
+                    <ul>
+                        <li>Cable Selection and Installation</li>
+                        <li>Current-Carrying Capacity Tables</li>
+                        <li>Voltage Drop Calculations</li>
+                        <li>Derating Factors</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                        <span>ElecCalc Pro</span>
+                    </div>
+                    <p>Professional electrical engineering calculators for cable sizing, voltage drop, and more.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Calculators</h4>
+                    <a href="#" onclick="showCalculator('cable-sizing')">Cable Sizing</a>
+                    <a href="#" onclick="showCalculator('voltage-drop')">Voltage Drop</a>
+                    <a href="#" onclick="showCalculator('breaker-sizing')">Breaker Sizing</a>
+                    <a href="#" onclick="showCalculator('conduit-fill')">Conduit Fill</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <a href="https://github.com/harrissohail6/Electrical-Load-Calculator" target="_blank">Source Code</a>
+                    <a href="https://harrissohail6.github.io/" target="_blank">Portfolio</a>
+                    <a href="https://linkedin.com/in/harrissohail6" target="_blank">LinkedIn</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Haris Sohail. All rights reserved.</p>
+                <p class="disclaimer">Disclaimer: These calculators are for estimation purposes only. Always verify calculations with applicable codes and standards.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/calculations.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
